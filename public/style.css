@@ -23,7 +23,7 @@
 @media (max-width: 600px) { :root { --pad: 18px; } }
 
 * { box-sizing: border-box; border-radius: 0; min-width: 0; }
-html { -webkit-text-size-adjust: 100%; scroll-padding-top: 76px; scroll-padding-bottom: 110px; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 88px; scroll-padding-bottom: 110px; }
 body {
   margin: 0;
   overflow-x: hidden;
@@ -43,12 +43,12 @@ header {
 }
 .header-in {
   display: flex; align-items: center; gap: 14px;
-  max-width: var(--w); margin: 0 auto; padding: 0 20px; height: 56px;
+  max-width: var(--w); margin: 0 auto; padding: 0 20px; height: 68px;
 }
-.brand { margin: 0; font-size: 18px; font-weight: 700; letter-spacing: .04em; line-height: 1; color: #fff; }
-.brand::after { content: ""; display: inline-block; width: 1px; height: 16px; margin-left: 14px; vertical-align: -2px; background: rgba(255, 255, 255, .5); }
-@media (max-width: 380px) { .brand, h1 { font-size: 16px; } .header-in { gap: 10px; } .brand::after { margin-left: 10px; } }
-h1 { margin: 0; font-size: 18px; font-weight: 700; letter-spacing: .04em; line-height: 1; }
+.brand { margin: 0; font-size: 16px; font-weight: 700; letter-spacing: .04em; line-height: 1; color: #fff; }
+.brand::after { content: ""; display: inline-block; width: 1px; height: 14px; margin-left: 14px; vertical-align: -2px; background: rgba(255, 255, 255, .5); }
+@media (max-width: 380px) { .brand, h1 { font-size: 15px; } .header-in { gap: 10px; } .brand::after { margin-left: 10px; } }
+h1 { margin: 0; font-size: 16px; font-weight: 700; letter-spacing: .04em; line-height: 1; }
 
 /* ---------- レイアウト ---------- */
 main { max-width: var(--w); margin: 0 auto; padding: 24px 20px 0; }
