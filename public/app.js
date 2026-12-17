@@ -188,6 +188,10 @@
       var dt = document.createElement("dt");
       var dd = document.createElement("dd");
       dt.textContent = labelText(el);
+      if (el.name === "meetingDate" && /^\d{4}-\d{2}-\d{2}$/.test(v || "")) {
+        var dt0 = new Date(v + "T00:00:00");
+        v = dt0.getFullYear() + "年" + (dt0.getMonth() + 1) + "月" + dt0.getDate() + "日（" + "日月火水木金土"[dt0.getDay()] + "）";
+      }
       dd.textContent = v || "未入力";
       if (!v) dd.className = "empty";
       row.appendChild(dt); row.appendChild(dd);

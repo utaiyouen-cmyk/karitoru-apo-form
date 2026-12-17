@@ -10,15 +10,18 @@
 </head>
 <body>
   <header>
-    <p class="brand">カリトルくん</p>
-    <h1>アポ報告フォーム</h1>
+    <div class="header-in">
+      <p class="brand">カリトルくん</p>
+      <h1>アポ報告フォーム</h1>
+    </div>
   </header>
 
   <main>
     <form id="apo-form" novalidate>
       <section class="paste">
         <details id="paste-box">
-          <summary>いつもの報告文を貼り付けて自動入力</summary>
+          <summary>報告文から自動入力 <small>いつもの報告文を貼ると各項目に振り分けます</small></summary>
+          <div class="paste-body">
           <p class="note">Chatwork などに書いている報告文をそのまま貼ると、会社名・担当者・電話番号などを下の欄に振り分けます。入ったあとで必ず確認してください。</p>
           <textarea id="paste-text" rows="6" aria-label="報告文" placeholder="会社名：株式会社〇〇&#10;担当者：営業部 部長 山田様&#10;電話番号：03-1234-5678&#10;商談日時：12/23 14:00&#10;…"></textarea>
           <div class="paste-actions">
@@ -26,6 +29,7 @@
             <button type="button" id="paste-clear" class="sub">消す</button>
           </div>
           <p id="paste-result" class="note" aria-live="polite"></p>
+          </div>
         </details>
       </section>
 
@@ -143,7 +147,7 @@
 
     <section id="confirm" hidden>
       <h2>入力内容の確認</h2>
-      <p class="note">まだ報告は送られていません。内容を確かめてから「この内容で報告する」を押してください。</p>
+      <p class="lead-note">まだ報告は送られていません。内容を確かめてから「この内容で報告する」を押してください。</p>
       <dl id="confirm-list" class="list"></dl>
       <p id="confirm-error" class="err" aria-live="polite"></p>
       <div class="actions two">
@@ -157,8 +161,8 @@
       <p class="note" id="preview-note" hidden>試作版のため、保存先には送っていません。</p>
       <dl id="summary" class="list"></dl>
       <div class="actions">
-        <button type="button" id="again">続けて報告する</button>
         <button type="button" id="close" class="sub">閉じる</button>
+        <button type="button" id="again">続けて報告する</button>
         <p class="note">続けて報告するときは、案件名とアポ取得者が入力されたまま始まります。</p>
       </div>
       <details id="raw" hidden>
