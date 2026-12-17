@@ -45,8 +45,9 @@ header {
   display: flex; align-items: center; gap: 14px;
   max-width: var(--w); margin: 0 auto; padding: 0 20px; height: 56px;
 }
-.brand { margin: 0; font-size: 13px; font-weight: 600; letter-spacing: .04em; color: rgba(255, 255, 255, .78); }
-.brand::after { content: ""; display: inline-block; width: 1px; height: 14px; margin-left: 14px; vertical-align: -2px; background: rgba(255, 255, 255, .4); }
+.brand { margin: 0; font-size: 18px; font-weight: 700; letter-spacing: .04em; line-height: 1; color: #fff; }
+.brand::after { content: ""; display: inline-block; width: 1px; height: 16px; margin-left: 14px; vertical-align: -2px; background: rgba(255, 255, 255, .5); }
+@media (max-width: 380px) { .brand, h1 { font-size: 16px; } .header-in { gap: 10px; } .brand::after { margin-left: 10px; } }
 h1 { margin: 0; font-size: 18px; font-weight: 700; letter-spacing: .04em; line-height: 1; }
 
 /* ---------- レイアウト ---------- */
