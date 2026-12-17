@@ -199,8 +199,6 @@
     form.hidden = view !== form;
     confirmView.hidden = view !== confirmView;
     done.hidden = view !== done;
-    var lead = document.querySelector("main > .lead");
-    if (lead) lead.hidden = view !== form;
     window.scrollTo(0, 0);
   }
 
