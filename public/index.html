@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#7b1e2b">
+  <title>アポ報告フォーム｜カリトルくん</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <p class="brand">カリトルくん</p>
+    <h1>アポ報告</h1>
+    <p class="lead">アポが取れたら、1件ずつ報告してください。入力中の内容はこの端末に一時保存されます。</p>
+  </header>
+
+  <main>
+    <form id="apo-form" novalidate>
+      <section class="paste">
+        <details id="paste-box">
+          <summary>いつもの報告文を貼り付けて自動入力</summary>
+          <p class="note">Chatwork などに書いている報告文をそのまま貼ると、会社名・担当者・電話番号などを下の欄に振り分けます。入ったあとで必ず確認してください。</p>
+          <textarea id="paste-text" rows="6" aria-label="報告文" placeholder="会社名：株式会社〇〇&#10;担当者：営業部 部長 山田様&#10;電話番号：03-1234-5678&#10;商談日時：12/23 14:00&#10;…"></textarea>
+          <div class="paste-actions">
+            <button type="button" id="paste-run">下の欄に振り分ける</button>
+            <button type="button" id="paste-clear" class="sub">消す</button>
+          </div>
+          <p id="paste-result" class="note" aria-live="polite"></p>
+        </details>
+      </section>
+
+      <section>
+        <h2>案件</h2>
+        <div class="field">
+          <label for="client">クライアント名（案件名）</label>
+          <input id="client" name="client" autocomplete="off" enterkeyhint="next">
+          <p class="msg"></p>
+        </div>
+      </section>
+
+      <section>
+        <h2>アポ先</h2>
+        <div class="field">
+          <label for="company">会社名</label>
+          <input id="company" name="company" autocomplete="off" enterkeyhint="next" placeholder="株式会社〇〇">
+          <p class="msg"></p>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="contact">担当者名</label>
+            <input id="contact" name="contact" autocomplete="off" enterkeyhint="next" placeholder="山田 太郎">
+            <p class="msg"></p>
+          </div>
+          <div class="field">
+            <label for="contactTitle">部署・役職</label>
+            <input id="contactTitle" name="contactTitle" autocomplete="off" enterkeyhint="next" placeholder="営業部 部長">
+            <p class="msg"></p>
+          </div>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="phone">電話番号</label>
+            <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="off" enterkeyhint="next" placeholder="03-1234-5678">
+            <p class="msg"></p>
+          </div>
+          <div class="field">
+            <label for="mobile">担当者携帯</label>
+            <input id="mobile" name="mobile" type="tel" inputmode="tel" autocomplete="off" enterkeyhint="next" placeholder="090-1234-5678">
+            <p class="msg"></p>
+          </div>
+        </div>
+        <div class="field">
+          <label for="email">メールアドレス</label>
+          <input id="email" name="email" type="email" inputmode="email" autocomplete="off" enterkeyhint="next" placeholder="name@example.co.jp">
+          <p class="msg"></p>
+        </div>
+        <div class="field">
+          <label for="website">HP</label>
+          <input id="website" name="website" type="url" inputmode="url" autocomplete="off" enterkeyhint="next" placeholder="https://">
+          <p class="msg"></p>
+        </div>
+      </section>
+
+      <section>
+        <h2>商談</h2>
+        <div class="field">
+          <label for="meetingStatus">商談日程</label>
+          <input type="hidden" id="meetingStatus" name="meetingStatus" value="確定">
+          <div class="seg" role="radiogroup" aria-label="商談日程">
+            <button type="button" role="radio" data-status="確定">確定</button>
+            <button type="button" role="radio" data-status="未確定">未確定</button>
+            <button type="button" role="radio" data-status="メール後日調整">メール後日調整</button>
+          </div>
+          <p class="msg"></p>
+        </div>
+        <div class="row" id="date-row">
+          <div class="field">
+            <label for="meetingDate">商談日</label>
+            <input id="meetingDate" name="meetingDate" type="date">
+            <div class="quick" data-for="meetingDate">
+              <button type="button" data-days="0">今日</button>
+              <button type="button" data-days="1">明日</button>
+              <button type="button" data-days="2">明後日</button>
+            </div>
+            <p class="msg"></p>
+          </div>
+          <div class="field">
+            <label for="meetingTime">開始時間</label>
+            <input id="meetingTime" name="meetingTime" type="time" step="900">
+            <p class="msg"></p>
+          </div>
+        </div>
+        <div class="field">
+          <label for="hearing">ヒアリング内容/所感</label>
+          <textarea id="hearing" name="hearing" rows="5" placeholder="先方の課題感、いまの状況、扱いたい商材、電話での感触など"></textarea>
+          <p class="msg"></p>
+          <p class="count"><span id="hearing-count">0</span> 文字</p>
+        </div>
+      </section>
+
+      <section>
+        <h2>報告者</h2>
+        <div class="field">
+          <label for="appointer">アポ取得者</label>
+          <input id="appointer" name="appointer" autocomplete="off" enterkeyhint="next">
+          <p class="msg"></p>
+        </div>
+        <div class="field">
+          <label for="reporter">報告者</label>
+          <input id="reporter" name="reporter" autocomplete="off" enterkeyhint="done" placeholder="アポ取得者と同じなら空欄">
+          <p class="msg"></p>
+        </div>
+      </section>
+
+      <div class="bar">
+        <div class="meter"><span id="meter-fill"></span></div>
+        <div class="bar-in">
+          <p id="progress" aria-live="polite">必須 0 / 0</p>
+          <button type="submit" id="submit">報告する</button>
+        </div>
+      </div>
+    </form>
+
+    <section id="confirm" hidden>
+      <h2>入力内容の確認</h2>
+      <p class="note">まだ報告は送られていません。内容を確かめてから「この内容で報告する」を押してください。</p>
+      <dl id="confirm-list" class="list"></dl>
+      <p id="confirm-error" class="err" aria-live="polite"></p>
+      <div class="actions two">
+        <button type="button" id="back" class="sub">修正する</button>
+        <button type="button" id="send">この内容で報告する</button>
+      </div>
+    </section>
+
+    <section id="done" hidden>
+      <h2>報告を受け付けました</h2>
+      <p class="note" id="preview-note" hidden>試作版のため、保存先には送っていません。</p>
+      <dl id="summary" class="list"></dl>
+      <div class="actions">
+        <button type="button" id="again">続けて報告する</button>
+        <button type="button" id="close" class="sub">閉じる</button>
+        <p class="note">続けて報告するときは、案件名とアポ取得者が入力されたまま始まります。</p>
+      </div>
+      <details id="raw" hidden>
+        <summary>送信データ（開発用）</summary>
+        <pre></pre>
+      </details>
+    </section>
+  </main>
+
+  <script src="fields.js"></script>
+  <script src="submit.js"></script>
+  <script src="paste.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
