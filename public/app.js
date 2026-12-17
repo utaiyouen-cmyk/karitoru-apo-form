@@ -44,8 +44,6 @@
   }
   function tidy(el) {
     var v = el.value.trim();
-    if (el.type === "email") v = toHalfWidth(v).replace(/\s+/g, ""); // 電話番号は書いたまま残す（内線・複数番号もOK）
-    if (el.type === "url" && v && !/^https?:\/\//i.test(v)) v = "https://" + v;
     if (v !== el.value) el.value = v;
   }
 
@@ -53,8 +51,6 @@
   function problem(el) {
     var v = el.value.trim();
     if (!v) return el.required ? labelText(el) + "を入力してください" : "";
-    if (el.type === "email" && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)) return "メールアドレスの形式を確認してください";
-    if (el.type === "url" && !/^https?:\/\/[^\s.]+\.[^\s]+$/i.test(v)) return "URLの形式を確認してください";
     return "";
   }
   function check(el) {
