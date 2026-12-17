@@ -23,6 +23,8 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      # CSS/JS の読み込みに版番号を付けて、古い見た目が残らないようにする
+      - run: sed -i "s/?v=dev/?v=${GITHUB_SHA::7}/g" public/index.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
