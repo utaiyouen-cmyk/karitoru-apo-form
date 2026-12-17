@@ -11,7 +11,7 @@
   --err: #c40000;
 }
 * { box-sizing: border-box; border-radius: 0; min-width: 0; }
-html { -webkit-text-size-adjust: 100%; scroll-padding-top: 24px; scroll-padding-bottom: 120px; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 72px; scroll-padding-bottom: 120px; }
 body {
   margin: 0;
   background: var(--bg);
@@ -21,13 +21,14 @@ body {
 }
 main { max-width: 720px; margin: 0 auto; padding: 0 20px; }
 /* 帯の中の文字はフォームと同じ幅にそろえる */
-header { padding: 24px max(20px, calc((100% - 680px) / 2)) 20px; background: var(--brand); color: #fff; }
-header .lead { color: rgba(255,255,255,.82); }
+/* 上の帯は画面の上に固定。高さを抑えるため1行にする */
+header { position: sticky; top: 0; z-index: 10; display: flex; align-items: baseline; gap: 12px; padding: 14px max(20px, calc((100% - 680px) / 2)); background: var(--brand); color: #fff; }
+header h1 { margin: 0; font-size: 22px; }
 header .brand { color: rgba(255,255,255,.75); }
-header .note { color: #fff; border-color: rgba(255,255,255,.6) !important; }
 .brand { margin: 0; font-size: 14px; color: var(--sub); }
 h1 { margin: 0 0 6px; font-size: 30px; line-height: 1.2; font-weight: 700; letter-spacing: 0.02em; }
-.lead { margin: 0; color: var(--sub); font-size: 15px; }
+.lead { margin: 20px 0 0; color: var(--sub); font-size: 15px; }
+.lead + .lead { margin-top: 8px; }
 
 section { padding: 24px 0 6px; border-bottom: 1px solid var(--soft); }
 h2 { margin: 0 0 18px; padding-left: 10px; border-left: 4px solid var(--brand); font-size: 17px; line-height: 1.3; font-weight: 700; color: var(--ink); letter-spacing: 0.02em; }

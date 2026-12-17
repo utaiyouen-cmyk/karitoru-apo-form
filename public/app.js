@@ -53,7 +53,6 @@
   function problem(el) {
     var v = el.value.trim();
     if (!v) return el.required ? labelText(el) + "を入力してください" : "";
-    if (el.type === "tel" && !/^[0-9+\-()]{10,15}$/.test(v)) return "電話番号の形式を確認してください（例：03-1234-5678）";
     if (el.type === "email" && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)) return "メールアドレスの形式を確認してください";
     if (el.type === "url" && !/^https?:\/\/[^\s.]+\.[^\s]+$/i.test(v)) return "URLの形式を確認してください";
     return "";
@@ -204,6 +203,8 @@
     form.hidden = view !== form;
     confirmView.hidden = view !== confirmView;
     done.hidden = view !== done;
+    var lead = document.querySelector("main > .lead");
+    if (lead) lead.hidden = view !== form;
     window.scrollTo(0, 0);
   }
 
