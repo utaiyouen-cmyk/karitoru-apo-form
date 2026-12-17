@@ -44,7 +44,7 @@
   }
   function tidy(el) {
     var v = el.value.trim();
-    if (el.type === "tel" || el.type === "email") v = toHalfWidth(v).replace(/\s+/g, "");
+    if (el.type === "email") v = toHalfWidth(v).replace(/\s+/g, ""); // 電話番号は書いたまま残す（内線・複数番号もOK）
     if (el.type === "url" && v && !/^https?:\/\//i.test(v)) v = "https://" + v;
     if (v !== el.value) el.value = v;
   }
